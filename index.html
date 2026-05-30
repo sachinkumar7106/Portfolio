@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SACHIN KUMAR | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        @keyframes strokeAnim {
+            0% {
+                stroke-dashoffset: 1000;
+                fill: transparent;
+            }
+
+            80% {
+                fill: transparent;
+            }
+
+            100% {
+                stroke-dashoffset: 0;
+                fill: white;
+            }
+        }
+
+        .initials-svg path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: strokeAnim 3s ease-in-out forwards;
+        }
+
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid white;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+            mix-blend-mode: difference;
+        }
+
+        .tilt-container {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-pill:hover span {
+            width: 100% !important;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0d0d0d;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#1a1c1c",
+                        "primary-fixed": "#e2e2e2",
+                        "outline-variant": "#444748",
+                        "surface-dim": "#141313",
+                        "secondary-fixed": "#e3e2e2",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "primary": "#ffffff",
+                        "surface-bright": "#3a3939",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-surface": "#e5e2e1",
+                        "primary-container": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#c6c6c7",
+                        "on-primary": "#2f3131",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary": "#c7c6c6",
+                        "on-background": "#e5e2e1",
+                        "outline": "#8e9192",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-tertiary": "#2f3131",
+                        "tertiary-container": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-secondary-container": "#b5b5b5",
+                        "on-tertiary-container": "#636565",
+                        "secondary-container": "#464747",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#454747",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-container": "#636565",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-primary": "#5d5f5f",
+                        "background": "#141313",
+                        "surface-variant": "#353434",
+                        "inverse-surface": "#e5e2e1",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "surface": "#141313",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface-container-highest": "#353434",
+                        "surface-container": "#201f1f",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary": "#303031"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "section-gap": "128px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-lg": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-mono": ["13px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["80px", { "lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <!-- Loading Screen -->
+    <div class="fixed inset-0 z-[100] bg-background flex items-center justify-center transition-opacity duration-1000"
+        id="loader">
+        <svg class="initials-svg w-32 h-32" fill="none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 20 L40 20 L40 40 L20 40 L20 60 L40 60" stroke="white" stroke-width="2"></path>
+            <path d="M60 20 L60 60 M60 40 L80 20 M60 40 L80 60" stroke="white" stroke-width="2"></path>
+        </svg>
+    </div>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor hidden md:block" id="cursor"></div>
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-md border-b border-outline-variant h-20 flex justify-between items-center px-margin-desktop transition-all duration-500 ease-in-out">
+        <div class="font-headline-md text-headline-md tracking-tighter text-primary">SACHIN KUMAR</div>
+        <div class="hidden md:flex items-center gap-gutter font-label-mono text-label-mono uppercase tracking-widest">
+            <a class="text-primary border-b border-primary pb-1" href="#work">Work</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors" href="#expertise">Skills</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+            <a class="ml-4 px-6 py-2 bg-primary text-on-primary font-bold hover:bg-on-surface-variant transition-all"
+                href="Sachin_Kumar_Resume_latest.pdf">Resume</a>
+        </div>
+    </nav>
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col justify-center pt-20">
+            <h1 class="font-display-lg text-[64px] md:text-display-lg leading-none tracking-tighter text-primary mb-6 overflow-hidden"
+                id="hero-title">
+                <span class="block">SACHIN</span>
+                <span class="block">KUMAR</span>
+            </h1>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter">
+                <p class="font-label-mono text-label-mono text-on-surface-variant uppercase max-w-md">
+                    Full-Stack Developer · C++ · React · Node.js <br>
+                    BUILDING THE WEB, ONE COMMIT AT A TIME.
+                </p>
+                <div class="flex gap-4">
+                    <a class="px-8 py-4 bg-primary text-background font-bold uppercase transition-all hover:bg-transparent hover:text-primary border border-primary"
+                        href="#work">View Projects</a>
+                    <a class="px-8 py-4 border border-primary text-primary font-bold uppercase transition-all hover:bg-primary hover:text-background"
+                        href="Sachin_Kumar_Resume_latest.pdf">Resume</a>
+                </div>
+            </div>
+        </section>
+        <!-- About Section -->
+        <section class="py-section-gap border-t border-outline-variant reveal-on-scroll" id="about">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-section-gap items-center">
+                <div class="tilt-container">
+                    <div class="bg-surface-container h-[500px] w-full border border-outline-variant relative overflow-hidden transition-transform duration-100 ease-out"
+                        id="tilt-card">
+                        <img alt="Sachin Kumar Portrait" class="w-full h-full object-cover grayscale brightness-75"
+                            data-alt="A striking black and white studio portrait of a young professional Indian man with a sharp, serious expression. He is wearing a minimalist dark turtleneck. The lighting is high-contrast, dramatic Rembrandt lighting, emphasizing strong facial features and shadows. The aesthetic is modern editorial, with a clean and architectural feel, perfectly matching a brutalist design system."
+                            src="Gemini_Generated_Image_blcctblcctblcctb.png" />
+                    </div>
+                </div>
+                <div class="space-y-gutter">
+                    <h2 class="font-headline-lg text-headline-lg text-primary uppercase relative inline-block">
+                        The Engineer
+                        <span class="absolute -bottom-2 left-0 w-12 h-1 bg-primary"></span>
+                    </h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Currently pursuing B.Tech at KCC Institute, I have developed a deep-seated obsession with
+                        algorithm optimization and clean architecture. I bridge the gap between logical backend
+                        structures and fluid frontend experiences.
+                    </p>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Consistency is my core principle. With over 400 problems solved on LeetCode, I treat every
+                        challenge as a technical puzzle waiting for an elegant solution.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <div
+                            class="px-4 py-2 border border-outline-variant font-label-mono text-label-mono text-primary flex items-center gap-2">
+                            <span class="text-primary-fixed">GPA:</span> 7.5
+                        </div>
+                        <div
+                            class="px-4 py-2 border border-outline-variant font-label-mono text-label-mono text-primary flex items-center gap-2">
+                            <span class="text-primary-fixed">DSA:</span> 400+ SOLVED
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Expertise/Skills Section -->
+        <section class="py-section-gap border-t border-outline-variant reveal-on-scroll" id="expertise">
+            <div class="flex flex-col md:flex-row justify-between mb-16 gap-8">
+                <h2 class="font-headline-lg text-headline-lg text-primary uppercase">Skills</h2>
+                <div class="max-w-sm text-on-surface-variant font-label-mono text-label-mono uppercase">
+                    THE STACK BEHIND THE WORK.
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                <!-- Languages -->
+                <div
+                    class="p-gutter border border-outline-variant bg-surface-container-lowest hover:border-primary transition-colors">
+                    <div class="font-label-mono text-primary mb-6 flex justify-between">
+                        <span>01</span>
+                        <span class="material-symbols-outlined">code</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-primary mb-6">Languages</h3>
+                    <div class="flex flex-col gap-2">
+                        <div
+                            class="skill-pill relative border border-outline-variant p-2 font-label-mono text-xs overflow-hidden cursor-default group">
+                            <span
+                                class="absolute left-0 top-0 h-full w-0 bg-primary/10 transition-all duration-500"></span>
+                            <span class="relative z-10">C++ / JAVASCRIPT</span>
+                        </div>
+                        <div
+                            class="skill-pill relative border border-outline-variant p-2 font-label-mono text-xs overflow-hidden cursor-default group">
+                            <span
+                                class="absolute left-0 top-0 h-full w-0 bg-primary/10 transition-all duration-500"></span>
+                            <span class="relative z-10">PYTHON / SQL</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Frontend -->
+                <div
+                    class="p-gutter border border-outline-variant bg-surface-container-lowest hover:border-primary transition-colors">
+                    <div class="font-label-mono text-primary mb-6 flex justify-between">
+                        <span>02</span>
+                        <span class="material-symbols-outlined">layers</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-primary mb-6">Frontend</h3>
+                    <div class="flex flex-col gap-2">
+                        <div
+                            class="skill-pill relative border border-outline-variant p-2 font-label-mono text-xs overflow-hidden cursor-default group">
+                            <span
+                                class="absolute left-0 top-0 h-full w-0 bg-primary/10 transition-all duration-500"></span>
+                            <span class="relative z-10">REACT.JS / TAILWIND CSS</span>
+                        </div>
+                        <div
+                            class="skill-pill relative border border-outline-variant p-2 font-label-mono text-xs overflow-hidden cursor-default group">
+                            <span
+                                class="absolute left-0 top-0 h-full w-0 bg-primary/10 transition-all duration-500"></span>
+                            <span class="relative z-10">HTML / CSS</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Backend -->
+                <div
+                    class="p-gutter border border-outline-variant bg-surface-container-lowest hover:border-primary transition-colors">
+                    <div class="font-label-mono text-primary mb-6 flex justify-between">
+                        <span>03</span>
+                        <span class="material-symbols-outlined">database</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-primary mb-6">Backend</h3>
+                    <div class="flex flex-col gap-2">
+                        <div
+                            class="skill-pill relative border border-outline-variant p-2 font-label-mono text-xs overflow-hidden cursor-default group">
+                            <span
+                                class="absolute left-0 top-0 h-full w-0 bg-primary/10 transition-all duration-500"></span>
+                            <span class="relative z-10">NODE.JS / EXPRESS.JS</span>
+                        </div>
+                        <div
+                            class="skill-pill relative border border-outline-variant p-2 font-label-mono text-xs overflow-hidden cursor-default group">
+                            <span
+                                class="absolute left-0 top-0 h-full w-0 bg-primary/10 transition-all duration-500"></span>
+                            <span class="relative z-10">MONGODB / MySQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Projects Section -->
+        <section class="py-section-gap border-t border-outline-variant reveal-on-scroll" id="work">
+            <h2 class="font-headline-lg text-headline-lg text-primary uppercase mb-16">Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+                <!-- Project 1 -->
+                <div class="md:col-span-8 group">
+                    <div
+                        class="relative overflow-hidden bg-surface-container-low border border-outline-variant hover:border-primary transition-all duration-500 aspect-video">
+                        <img alt="WanderLust Project"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                            data-alt="A high-fidelity mockup of a luxury travel booking interface, styled with a minimalist and dark aesthetic. The UI features crisp typography, geometric card layouts for travel destinations, and a sophisticated search bar. The lighting in the imagery is moody and atmospheric, with subtle glows on interactive elements. The overall look is professional, high-end, and perfectly aligned with a brutalist digital portfolio."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQP5ptn-_AbD3Mpl8qXi2K804aBv7c-Txy27hHJXfaLMRIqNH4Bo0nbalWtw6_3L7Zh2rnU9GLvYhZSGP32u-Tci8yXy7ZEhEDuZu-oktkS9dLwu5G62_WCWMLNh56MUwFJAxsPme-IWH0mhUSW9Cl5V4bRJjy0SROEfzmLj4NjUnUUCOhGGWffOzjTPLvc9E58UYESZ3-T-PQcXwemheGSXR0JaQYKrHHCYMwsG12LqTQnVWDNsH20rHjWYEZrLJ1breypQSWOoE" />
+                        <div
+                            class="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <button
+                                class="bg-primary text-background px-8 py-4 font-bold uppercase tracking-widest">Case
+                                Study</button>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-start">
+                        <div>
+                            <h3 class="font-headline-md text-headline-md text-primary">WanderLust</h3>
+                            <p class="text-on-surface-variant font-body-md mt-2 max-w-md">An Airbnb-style platform
+                                featuring dynamic listings, user authentication, and interactive maps.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <span
+                                class="font-label-mono text-[10px] border border-outline-variant px-2 py-1 uppercase">React</span>
+                            <span
+                                class="font-label-mono text-[10px] border border-outline-variant px-2 py-1 uppercase">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="md:col-span-4 group">
+                    <div
+                        class="relative overflow-hidden bg-surface-container-low border border-outline-variant hover:border-primary transition-all duration-500 aspect-square md:aspect-auto md:h-full">
+                        <img alt="Kanban Tool Project"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                            data-alt="A minimalist productivity application dashboard showing a Kanban board. The design is strictly monochromatic with sharp 1px borders, heavy-weight sans-serif typography, and clear visual hierarchy. Drag-and-drop elements are highlighted with subtle white glows. The background is a deep matte black, creating a focused and professional working environment."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRGVz4nWSlLhp2IKHimmV9sNHjr8j04FB9QrdYD5mLo0TQtrcdb_oEWxQyd1QWqr1A_dhQCmXq9Xl2Olvq5fMmUpt6aoaHWCYh8z88K-ZQ-c7aK3cCdlcT-cDiT_hhdg19VQin4fwXGV4xFHPm5aPi3RIAw5WRWzAfdGvx4z9BVQb59vydBBRDH8NvA7NkyKWaULPn71YYB26-85nqTIVgzSGne03MDHA87Eeqh63BtMA1ZyuClO42kMz1sVdRaC9tMxhEESC-WJY" />
+                        <div
+                            class="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="https://kanban-a-project-management-tool.netlify.app/" target="_blank"
+                                rel="noopener noreferrer">
+                                <button
+                                    class="bg-primary text-background px-8 py-4 font-bold uppercase tracking-widest">
+                                    Live Demo
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="font-headline-md text-headline-md text-primary">Kanban Board</h3>
+                        <p class="text-on-surface-variant font-body-md mt-2">Productivity tool for engineered task
+                            management.</p>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="md:col-span-12 group mt-8">
+                    <div
+                        class="relative overflow-hidden bg-surface-container-low border border-outline-variant hover:border-primary transition-all duration-500 h-[400px]">
+                        <div class="absolute inset-0 p-margin-desktop flex flex-col justify-center z-10">
+                            <h3 class="font-display-lg text-primary text-[48px] md:text-[64px] mb-4">LegalEase AI</h3>
+                            <p class="text-on-surface-variant font-body-lg max-w-xl">Harnessing Gemini AI to simplify
+                                complex legal documentation for common citizens.</p>
+                            <div class="mt-8 flex gap-4">
+                                <span class="font-label-mono border border-primary px-4 py-2 uppercase">Google
+                                    Gemini</span>
+                                <span class="font-label-mono border border-primary px-4 py-2 uppercase">Python</span>
+                            </div>
+                        </div>
+                        <img alt="LegalEase AI"
+                            class="absolute right-0 top-0 h-full w-full object-cover grayscale opacity-30 group-hover:opacity-60 transition-opacity"
+                            data-alt="An abstract visualization of artificial intelligence and law, featuring glowing neural networks intertwined with geometric, marble-like classical architectural forms. The palette is strictly black, white, and silver. The mood is futuristic yet authoritative, reflecting the intersection of advanced technology and the legal system in a high-contrast brutalist style."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4sWE8E6vJLDoNMV_caP-FtNBXOIodUHAKjy6qoxXVL7-Tss0r9vcp0M9-FBzLBwc3k7OmxKWL06ujRMNkpjYqN4g9jyE1ET8fq9MNWfsZxtOaiySEXgokBUkpfaXqTSdYbJFWLRffCZW3-X5ldj6KIPbpj2tOuGIF9-X5keQsjcxN_8ceFnCeYVLS_wIM2KDtGe7S9ct--sHjKdtNOmcZUydg8BNRkIwGkv143dwbOtyvP8yAd9JV2eOGP_X5zjqwBimVCCNTAbM" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Achievements Section -->
+        <section class="py-section-gap border-t border-outline-variant reveal-on-scroll">
+            <h2 class="font-headline-lg text-headline-lg text-primary uppercase mb-16">Achievements</h2>
+            <div class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+                <div class="grid grid-cols-1 md:grid-cols-12 py-8 group hover:bg-surface-container transition-colors">
+                    <div class="md:col-span-1 font-label-mono text-primary">01</div>
+                    <div class="md:col-span-8 font-headline-md text-primary uppercase">LeetCode Global Top 21%</div>
+                    <div class="md:col-span-3 text-on-surface-variant font-label-mono text-right uppercase">Competitive
+                        Programming</div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 py-8 group hover:bg-surface-container transition-colors">
+                    <div class="md:col-span-1 font-label-mono text-primary">02</div>
+                    <div class="md:col-span-8 font-headline-md text-primary uppercase">SIH Team Lead</div>
+                    <div class="md:col-span-3 text-on-surface-variant font-label-mono text-right uppercase">Smart India
+                        Hackathon</div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 py-8 group hover:bg-surface-container transition-colors">
+                    <div class="md:col-span-1 font-label-mono text-primary">03</div>
+                    <div class="md:col-span-8 font-headline-md text-primary uppercase">400+ Problems Solved</div>
+                    <div class="md:col-span-3 text-on-surface-variant font-label-mono text-right uppercase">Data
+                        Structures &amp; Algos</div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section class="py-section-gap border-t border-outline-variant reveal-on-scroll" id="contact">
+            <div class="bg-primary p-margin-mobile md:p-margin-desktop flex flex-col items-center text-center">
+                <h2 class="font-display-lg text-background text-[48px] md:text-display-lg mb-12">LET'S CONNECT</h2>
+                <div class="flex flex-col gap-6">
+                    <a class="font-headline-md text-background hover:underline decoration-4 underline-offset-8"
+                        href="mailto:sachinkumarwork2@gmail.com">sachinkumarwork2@gmail.com</a>
+                    <a class="font-headline-md text-background hover:underline decoration-4 underline-offset-8"
+                        href="tel:+918607077505">+91-8607077505</a>
+                </div>
+                <div class="flex gap-gutter mt-16 font-label-mono text-background uppercase tracking-widest">
+                    <a class="hover:text-surface-variant transition-colors"
+                        href="https://github.com/sachinkumar7106">Github</a>
+                    <a class="hover:text-surface-variant transition-colors"
+                        href="https://leetcode.com/sachinkumar7106">Leetcode</a>
+                    <a class="hover:text-surface-variant transition-colors"
+                        href="https://www.linkedin.com/in/sachinkumar7106/">LinkedIn</a>
+
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="w-full py-section-gap px-margin-desktop mx-auto max-w-container-max flex flex-col items-center justify-center border-t border-outline-variant">
+        <div class="font-headline-md text-headline-md text-primary mb-8 tracking-widest">Sachin Kumar</div>
+        <div class="flex flex-wrap justify-center gap-gutter mb-12 font-label-mono text-label-mono uppercase">
+            <a class="text-on-surface-variant hover:text-primary transition-colors duration-200"
+                href="https://github.com/sachinkumar7106">GITHUB</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors duration-200"
+                href="https://leetcode.com/sachinkumar7106">LEETCODE</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors duration-200"
+                href="https://www.linkedin.com/in/sachinkumar7106/">LINKEDIN</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors duration-200"
+                href="mailto:sachinkumarwork2@gmail.com">EMAIL</a>
+        </div>
+        <p class="font-label-mono text-label-mono uppercase text-on-surface-variant tracking-widest">
+            © 2026 SACHIN KUMAR. ENGINEERED FOR PRECISION.
+        </p>
+    </footer>
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Loader Logic
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.classList.add('opacity-0');
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    document.body.classList.remove('overflow-hidden');
+                }, 1000);
+            }, 3500);
+        });
+
+        // 3D Tilt Effect
+        const tiltCard = document.getElementById('tilt-card');
+        const container = document.querySelector('.tilt-container');
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+
+            tiltCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            tiltCard.style.transform = `rotateX(0) rotateY(0) scale(1)`;
+        });
+
+        // Scroll Reveals
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('h-16', 'bg-background/90');
+                nav.classList.remove('h-20', 'bg-transparent');
+            } else {
+                nav.classList.add('h-20', 'bg-transparent');
+                nav.classList.remove('h-16', 'bg-background/90');
+            }
+        });
+    </script>
+</body>
+
+</html>
